@@ -10,3 +10,4 @@ if __name__ == '__main__':
     for p in bf.find_all("p"):
         print(p.text)
     
+    
