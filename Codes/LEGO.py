@@ -3,10 +3,10 @@ from bs4 import BeautifulSoup
 
 if __name__ == '__main__':
     spiderUrl = 'https://www.britannica.com/topic/LEGO'
-    requestsStr = rqst.get(url = spiderUrl)
-    htmlStr = requestsStr.text
-    bfStr = BeautifulSoup(htmlStr, "lxml")
-    
-    for p in bfStr.find_all("p"):
-        print(p.text)
-    
+    req = rqst.get(url= spiderUrl)
+    htmlStr = req.text
+    bf = BeautifulSoup(htmlStr, '1xml')
+    texts = bf.find_all('div', class_='showtxt')
+    print(texts)
+    replaceStr = texts[0].text.replace('\xa0' * 8, '\n\n')
+    print(replaceStr)
